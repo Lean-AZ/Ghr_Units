@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ghr_project_tree" model="ir.ui.view">
+        <field name="name">ghr.project.tree</field>
+        <field name="model">ghr.project</field>
+        <field name="arch" type="xml">
+            <tree string="Proyectos Inmobiliarios">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="default_inspector_id" widget="many2one_avatar_user"/>
+                <field name="default_technician_id" widget="many2one_avatar_user"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_ghr_project_form" model="ir.ui.view">
+        <field name="name">ghr.project.form</field>
+        <field name="model">ghr.project</field>
+        <field name="arch" type="xml">
+            <form string="Proyecto Inmobiliario">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Nombre del Proyecto"/>
+                        <h1>
+                            <field name="name" placeholder="Ej: Residencial Las Palmeras"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Identificación">
+                            <field name="code" placeholder="P-001"/>
+                        </group>
+                        <group string="Personal Asignado por Defecto">
+                            <field name="default_inspector_id" widget="many2one_avatar_user" options="{'no_create': True}"/>
+                            <field name="default_technician_id" widget="many2one_avatar_user" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_ghr_project_view" model="ir.actions.act_window">
+        <field name="name">Proyectos y Torres</field>
+        <field name="res_model">ghr.project</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_ghr_units_view" model="ir.actions.act_window">
+        <field name="name">Unidades Inmobiliarias</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="domain">[('is_property', '=', True)]</field>
+        <field name="context">{'default_is_property': True}</field>
+    </record>
+
+    <record id="action_ghr_ticket_category" model="ir.actions.act_window">
+        <field name="name">Categorías de Fallas</field>
+        <field name="res_model">helpdesk.ticket.category</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_ghr_root" name="GHR Units" sequence="10"/>
+
+    <menuitem id="menu_ghr_inventory" name="Inventario" parent="menu_ghr_root" sequence="10"/>
+    <menuitem id="menu_ghr_technical_config" name="Configuración Técnica" parent="menu_ghr_root" sequence="100"/>
+
+    <menuitem id="menu_ghr_project_list" 
+              name="Proyectos" 
+              parent="menu_ghr_inventory" 
+              action="action_ghr_project_view" 
+              sequence="10"/>
+
+    <menuitem id="menu_ghr_unit_list" 
+              name="Unidades" 
+              parent="menu_ghr_inventory" 
+              action="action_ghr_units_view" 
+              sequence="20"/>
+
+    <menuitem id="menu_ghr_category_list" 
+              name="Categorías de Fallas" 
+              parent="menu_ghr_technical_config" 
+              action="action_ghr_ticket_category" 
+              sequence="10"/>
+</odoo>

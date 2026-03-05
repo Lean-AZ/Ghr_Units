@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ghr_project,ghr.project,model_ghr_project,base.group_user,1,1,1,1
+access_helpdesk_ticket_category,helpdesk.ticket.category,model_helpdesk_ticket_category,base.group_user,1,1,1,1
+access_helpdesk_ticket_question,helpdesk.ticket.question,model_helpdesk_ticket_question,base.group_user,1,1,1,1
